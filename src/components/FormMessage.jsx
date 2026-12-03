@@ -20,7 +20,7 @@ const ContactForm = () => {
       return;
     }
 
-    formData.append("_next", "https://jhonjandrysdev.netlify.app");
+    formData.append("_next", "https://jhonjandrysdev.vercel.app");
     formData.append("_captcha", "false");
 
     fetch("https://formsubmit.co/jhonjandrysramirez10@gmail.com", {
