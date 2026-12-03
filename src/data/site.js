@@ -78,17 +78,6 @@ export const CASES = [
     link: "https://efici.co/",
     tags: ["Nuxt", "NestJS", "PostgreSQL", "IA"],
   },
-  {
-    client: "Proyecto institucional",
-    label: "Beta",
-    title: "DATAJEP",
-    summary: "Extracción automática con IA de información de audiencias de la JEP de Colombia.",
-    problem: "Revisar horas de video a mano para extraer datos clave era lento.",
-    solution: "Procesa los videos, extrae alias, cargos, lugares y hechos, y genera reportes en Excel con formato institucional.",
-    image: "/datajep.png",
-    link: null,
-    tags: ["Next.js", "TypeScript", "Docker", "IA"],
-  },
 ];
 
 export const PROCESS = [
