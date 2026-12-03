@@ -3,35 +3,56 @@ import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import FloatingCta from "../components/landing/FloatingCta.astro";
 import "@fontsource-variable/onest";
+import { SOCIAL } from "../data/site.js";
+
+// Todas las direcciones absolutas salen de `site` (astro.config.mjs).
+const abs = (path) => new URL(path, Astro.site).href;
+const canonical = abs(Astro.url.pathname);
+const TITLE = "Jhonjandrys Ramirez | Desarrollador web: sitios que convierten visitas en clientes";
+const OG_TITLE = "Jhonjandrys Ramirez | Sitios web que convierten visitas en clientes";
+const DESCRIPTION = "Desarrollador web en Colombia. Diseño y construyo landing pages, sitios web para negocios, WordPress y aplicaciones con IA que convierten visitas en clientes.";
+const OG_DESCRIPTION = "Landing pages, sitios para negocios, WordPress y aplicaciones con IA. Cotiza tu proyecto.";
+const OG_IMAGE = abs("/esfuerzo-inteligente.jpg");
 ---
 
 <!doctype html>
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <meta name="description" content="Desarrollador web en Colombia. Diseño y construyo landing pages, sitios web para negocios, WordPress y aplicaciones con IA que convierten visitas en clientes." />
+    <meta name="description" content={DESCRIPTION} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="author" content="Jhonjandrys Ramirez" />
     <meta name="keywords" content="desarrollador web Colombia, diseño de páginas web, landing pages, sitios web para negocios, WordPress, Elementor, Astro, React, Jhonjandrys Ramirez" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#06060f" />
     <link rel="icon" type="image/svg+xml" href="/icon1.svg" />
-    <link rel="canonical" href="https://jhonjandrysdev.netlify.app/" />
+    <link rel="canonical" href={canonical} />
+    <link rel="sitemap" href="/sitemap.xml" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_CO" />
-    <meta property="og:title" content="Jhonjandrys Ramirez | Sitios web que convierten visitas en clientes" />
-    <meta property="og:description" content="Landing pages, sitios para negocios, WordPress y aplicaciones con IA. Cotiza tu proyecto." />
-    <meta property="og:url" content="https://jhonjandrysdev.netlify.app/" />
-    <meta property="og:image" content="https://jhonjandrysdev.netlify.app/esfuerzo-inteligente.jpg" />
+    <meta property="og:site_name" content="Jhonjandrys Ramirez · Desarrollo web" />
+    <meta property="og:title" content={OG_TITLE} />
+    <meta property="og:description" content={OG_DESCRIPTION} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={OG_IMAGE} />
+    <meta property="og:image:width" content="2048" />
+    <meta property="og:image:height" content="1418" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={OG_TITLE} />
+    <meta name="twitter:description" content={OG_DESCRIPTION} />
+    <meta name="twitter:image" content={OG_IMAGE} />
     <meta name="generator" content={Astro.generator} />
-    <title>Jhonjandrys Ramirez | Desarrollador web: sitios que convierten visitas en clientes</title>
+    <title>{TITLE}</title>
     <script type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
       "@type": "ProfessionalService",
       name: "Jhonjandrys Ramirez · Desarrollo web",
-      url: "https://jhonjandrysdev.netlify.app/",
-      image: "https://jhonjandrysdev.netlify.app/perfil.jpg",
-      areaServed: "CO",
-      sameAs: ["https://www.linkedin.com/in/jhonjandrysdev/", "https://github.com/Jhonjandrysdev"],
+      description: DESCRIPTION,
+      url: abs("/"),
+      image: abs("/perfil.jpg"),
+      areaServed: { "@type": "Country", name: "Colombia" },
+      founder: { "@type": "Person", name: "Jhonjandrys Ramirez", jobTitle: "Desarrollador web", url: abs("/") },
+      sameAs: [SOCIAL.linkedin, SOCIAL.github],
     })} />
   </head>
   <body>
