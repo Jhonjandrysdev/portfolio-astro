@@ -57,6 +57,17 @@ export const CASES = [
     tags: ["WordPress", "Elementor", "Conversión"],
   },
   {
+    client: "Betsy Peinados",
+    label: "Proyecto para cliente",
+    title: "Betsy Peinados",
+    summary: "Sitio con reservas en línea para un estudio de peinados para grados, bodas y eventos en Valledupar.",
+    problem: "Las citas se agendaban a mano por chat, sin un lugar donde ver servicios, paquetes y horarios disponibles.",
+    solution: "Sitio con reserva de citas a cualquier hora, paquetes por tipo de evento, galería y un panel para administrar servicios y horarios.",
+    image: "/betsy-peinados.jpg",
+    link: "https://betsypeinados.com/",
+    tags: ["Astro", "Supabase", "Reservas en línea"],
+  },
+  {
     client: "EFICI SAS",
     label: "En producción",
     title: "Social IA",
